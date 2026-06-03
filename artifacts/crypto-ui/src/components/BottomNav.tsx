@@ -1,32 +1,22 @@
 import React from 'react';
 import { BarChart2, ArrowLeftRight, BriefcaseBusiness } from 'lucide-react';
+import { useLocation } from 'wouter';
 
-type Tab = 'market' | 'trade' | 'portfolio';
+const tabs = [
+  { id: 'market',    label: 'Markets',   icon: <BarChart2 className="w-5 h-5" />,        path: '/'       },
+  { id: 'trade',     label: 'Trade',     icon: <ArrowLeftRight className="w-5 h-5" />,    path: '/trade'  },
+  { id: 'portfolio', label: 'Portfolio', icon: <BriefcaseBusiness className="w-5 h-5" />, path: '/portfolio' },
+] as const;
 
-interface BottomNavProps {
-  activeTab: Tab;
-  onTabChange: (tab: Tab) => void;
-}
+export function BottomNav() {
+  const [location, setLocation] = useLocation();
 
-const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
-  {
-    id: 'market',
-    label: 'Markets',
-    icon: <BarChart2 className="w-5 h-5" />,
-  },
-  {
-    id: 'trade',
-    label: 'Trade',
-    icon: <ArrowLeftRight className="w-5 h-5" />,
-  },
-  {
-    id: 'portfolio',
-    label: 'Portfolio',
-    icon: <BriefcaseBusiness className="w-5 h-5" />,
-  },
-];
+  const activeId = (() => {
+    if (location.startsWith('/trade'))     return 'trade';
+    if (location.startsWith('/portfolio')) return 'portfolio';
+    return 'market';
+  })();
 
-export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-40 border-t border-border/60 bg-background/80 backdrop-blur-xl"
@@ -34,18 +24,17 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="flex items-stretch h-16">
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.id;
+        {tabs.map(tab => {
+          const isActive = activeId === tab.id;
           return (
             <button
               key={tab.id}
-              onClick={() => onTabChange(tab.id)}
+              onClick={() => setLocation(tab.path)}
               data-testid={`button-tab-${tab.id}`}
               className={`flex-1 flex flex-col items-center justify-center gap-1 transition-all duration-200 relative focus:outline-none ${
                 isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              {/* Active indicator pill */}
               {isActive && (
                 <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-primary" />
               )}

@@ -5,13 +5,16 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import NotFound from "@/pages/not-found";
 import Market from "@/pages/Market";
+import Trade from "@/pages/Trade";
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Market} />
+      <Route path="/"                 component={Market} />
+      <Route path="/trade"            component={Trade}  />
+      <Route path="/trade/:pairId"    component={Trade}  />
       <Route component={NotFound} />
     </Switch>
   );
