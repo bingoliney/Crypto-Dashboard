@@ -1,4 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react';
+import { useLocation } from 'wouter';
 import { ArrowUp, ArrowDown, Star, Search, X, TrendingUp, BarChart2, Zap, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { cryptoPairs } from '@/data/cryptoPairs';
 import { Sparkline } from '@/components/Sparkline';
@@ -49,6 +50,7 @@ const formatVolume = (vol: number) => {
 };
 
 export function MobileMarket() {
+  const [, setLocation] = useLocation();
   const [favorites, setFavorites]   = useState<Set<string>>(new Set(['btc-usdt', 'eth-usdt']));
   const [search, setSearch]         = useState('');
   const [activeFilter, setFilter]   = useState<FilterId>('all');
@@ -185,7 +187,8 @@ export function MobileMarket() {
               return (
                 <div
                   key={pair.id}
-                  className="flex items-center border-b border-border/30 hover:bg-muted/10 transition-colors"
+                  onClick={() => setLocation(`/trade/${pair.id}`)}
+                  className="flex items-center border-b border-border/30 hover:bg-muted/10 active:bg-muted/20 transition-colors cursor-pointer"
                   data-testid={`row-pair-${pair.id}`}
                 >
                   {/* Sticky pair cell */}
@@ -194,7 +197,7 @@ export function MobileMarket() {
                     style={{ minWidth: COL.pair, width: COL.pair }}
                   >
                     <button
-                      onClick={e => toggleFavorite(pair.id, e)}
+                      onClick={e => { e.stopPropagation(); toggleFavorite(pair.id, e); }}
                       data-testid={`button-favorite-${pair.id}`}
                       className="shrink-0 focus:outline-none"
                     >

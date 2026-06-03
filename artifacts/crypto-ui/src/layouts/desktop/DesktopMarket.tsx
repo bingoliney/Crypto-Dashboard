@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useLocation } from 'wouter';
 import { ArrowUp, ArrowDown, Star, ArrowUpDown } from 'lucide-react';
 import { cryptoPairs, CryptoPair } from '@/data/cryptoPairs';
 import { Sparkline } from '@/components/Sparkline';
@@ -42,6 +43,7 @@ type SortField = 'symbol' | 'price' | 'change24h' | 'volume24h' | 'marketCap';
 type SortDirection = 'asc' | 'desc';
 
 export function DesktopMarket() {
+  const [, setLocation] = useLocation();
   const [favorites, setFavorites] = useState<Set<string>>(new Set(['btc-usdt', 'eth-usdt']));
   const [sortField, setSortField] = useState<SortField>('marketCap');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
@@ -136,10 +138,14 @@ export function DesktopMarket() {
               const sparklineColor = isPositive ? 'hsl(var(--primary))' : 'hsl(var(--destructive))';
 
               return (
-                <tr key={pair.id} className="hover:bg-muted/30 transition-colors group">
+                <tr
+                  key={pair.id}
+                  onClick={() => setLocation(`/trade/${pair.id}`)}
+                  className="hover:bg-muted/30 transition-colors group cursor-pointer"
+                >
                   <td className="px-6 py-4">
                     <button 
-                      onClick={() => toggleFavorite(pair.id)}
+                      onClick={e => { e.stopPropagation(); toggleFavorite(pair.id); }}
                       className="text-muted-foreground hover:text-yellow-500 focus:outline-none transition-colors"
                     >
                       <Star className={`w-4 h-4 ${isFavorite ? 'fill-yellow-500 text-yellow-500' : 'group-hover:text-muted-foreground opacity-50 group-hover:opacity-100'}`} />
