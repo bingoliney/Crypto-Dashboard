@@ -14,7 +14,7 @@ export default function Market() {
   return (
     <div className="min-h-screen bg-background flex flex-col font-sans">
       <Header />
-      <main className="flex-1 overflow-x-hidden">
+      <main className="flex-1">
         {isDesktop ? (
           <DesktopMarket />
         ) : (
