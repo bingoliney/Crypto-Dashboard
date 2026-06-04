@@ -1,0 +1,125 @@
+Okay good. 
+So before I share the file, we need to build the desktop trade page first, it’s empty now, nothing is there bro.
+Design and build a world-class professional crypto orderbook trading page similar to Binance, OKX, Bybit, Coinbase Advanced, and Kraken Pro.
+
+The page must feel institutional-grade, modern, clean, premium, and optimized for active traders. Use my existing application's color palette, theme variables, typography, spacing system, and design language. Do not introduce new primary colors. Everything must seamlessly match the current UI.
+
+Core Requirements
+Create a single-screen trading interface where the most important trading tools are visible without excessive scrolling.
+
+The layout should contain:
+
+Left Section (Market Data)
+TradingView-style advanced chart
+Pair information header above chart
+Current price
+24h change
+24h volume
+High / Low
+Market cap (if available)
+Favorite/watchlist button
+Pair selector
+The chart should occupy the largest visual area because it is the primary focus.
+
+Center Section (Order Book)
+Professional exchange-style orderbook.
+
+Include:
+
+Sell orders (red section)
+Spread price
+Buy orders (green section)
+Price column
+Amount column
+Total column
+Depth visualization bars
+Precision controls
+Responsive row sizing
+The orderbook should feel identical in quality to Binance or OKX.
+
+Right Section (Trading Panel)
+Professional order placement panel.
+
+Include:
+
+Buy / Sell tabs
+Limit order
+Market order
+Stop Limit order
+Take Profit / Stop Loss
+Advanced order options
+Fields:
+
+Price
+Amount
+Total
+Controls:
+
+25%
+50%
+75%
+100% balance shortcuts
+Display:
+
+Available balance
+Estimated fees
+Order summary
+Primary action buttons:
+
+Buy button
+Sell button
+Buttons should be visually prominent and highly polished.
+
+Bottom Trading Information Area
+Below the main chart/orderbook/trading panel layout, intelligently organize:
+
+Recent Trades
+Display:
+
+Price
+Amount
+Time
+Buy/Sell indicators
+Open Orders
+Display:
+
+Order ID
+Pair
+Type
+Side
+Price
+Amount
+Filled
+Status
+Cancel button
+Order History
+Display:
+
+Historical orders
+Filled orders
+Cancelled orders
+Trade History
+Display:
+
+Executed trades
+PnL indicators
+Execution details
+Use professional tab navigation to switch between these sections.
+
+User Experience Requirements
+The design should feel:
+
+Extremely clean
+Professional
+Fast
+Minimal clutter
+Institutional-grade
+Built for serious traders
+Avoid oversized cards and excessive padding.
+
+Prioritize information density while maintaining readability.
+
+Use subtle glass effects, premium shadows, smooth borders, and refined hover states.
+
+Animations should be smooth and lightweight.
+
