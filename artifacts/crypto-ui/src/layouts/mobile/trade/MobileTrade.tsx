@@ -164,20 +164,20 @@ export function MobileTrade({ pair }: Props) {
         {mainTab === 'Trades'     && <RecentTrades pair={pair} />}
       </div>
 
-      {/* ── Floating Buy / Sell buttons ── */}
-      <div className="fixed bottom-16 left-0 right-0 z-30 px-4 pb-3 pointer-events-none">
-        <div className="flex gap-3 pointer-events-auto">
+      {/* ── Floating Buy / Sell pill ── */}
+      <div className="fixed bottom-24 left-4 right-4 z-30">
+        <div className="flex gap-3 bg-card/80 backdrop-blur-2xl border border-border/50 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.55)] p-2">
           <button
             onClick={() => openOrder('sell')}
             data-testid="button-sell"
-            className="flex-1 py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider bg-destructive text-white shadow-[0_4px_24px_hsl(var(--destructive)/0.4)] hover:brightness-110 active:scale-95 transition-all"
+            className="flex-1 py-3 rounded-xl font-bold text-sm uppercase tracking-wider bg-destructive text-white shadow-[0_4px_20px_hsl(var(--destructive)/0.45)] hover:brightness-110 active:scale-95 transition-all"
           >
             Sell
           </button>
           <button
             onClick={() => openOrder('buy')}
             data-testid="button-buy"
-            className="flex-1 py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider bg-positive text-positive-foreground shadow-[0_4px_24px_hsl(var(--positive)/0.4)] hover:brightness-110 active:scale-95 transition-all"
+            className="flex-1 py-3 rounded-xl font-bold text-sm uppercase tracking-wider bg-positive text-positive-foreground shadow-[0_4px_20px_hsl(var(--positive)/0.45)] hover:brightness-110 active:scale-95 transition-all"
           >
             Buy
           </button>

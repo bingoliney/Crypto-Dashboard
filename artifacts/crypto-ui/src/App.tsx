@@ -12,19 +12,23 @@ import Trade from "@/pages/Trade";
 const queryClient = new QueryClient();
 
 /* ── Transition variants ── */
+/*
+ * IMPORTANT: Do NOT add x/y/scale transforms here.
+ * CSS `transform` creates a new containing block which breaks `position: fixed`
+ * on child elements (BottomNav, floating Buy/Sell pill, etc.).
+ * Opacity + blur only keeps the transition smooth without that side-effect.
+ */
 const variants = {
-  initial: { opacity: 0, y: 18, filter: 'blur(4px)' },
+  initial: { opacity: 0, filter: 'blur(6px)' },
   animate: {
     opacity: 1,
-    y: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
     opacity: 0,
-    y: -10,
     filter: 'blur(4px)',
-    transition: { duration: 0.18, ease: 'easeIn' },
+    transition: { duration: 0.16, ease: 'easeIn' },
   },
 };
 
