@@ -132,14 +132,6 @@ export function DesktopTrade({ pair }: Props) {
             <span className="text-muted-foreground/60 mr-1">Mkt Cap</span>
             <span className="text-foreground font-semibold">{fmtCompact(pair.marketCap)}</span>
           </div>
-          <div className="shrink-0">
-            <span className="text-muted-foreground/60 mr-1">Open Interest</span>
-            <span className="text-foreground font-semibold">{fmtCompact(pair.marketCap * 0.12)}</span>
-          </div>
-          <div className="shrink-0">
-            <span className="text-muted-foreground/60 mr-1">Funding</span>
-            <span className="text-positive font-semibold">+0.0100%</span>
-          </div>
         </div>
 
         {/* Back to markets */}
@@ -151,34 +143,32 @@ export function DesktopTrade({ pair }: Props) {
         </button>
       </div>
 
-      {/* ── Main 3-column grid ── */}
+      {/* ── Main 3-column grid — full remaining height ── */}
       <div
-        className="grid shrink-0 border-b border-border/50"
-        style={{
-          gridTemplateColumns: '1fr 220px 260px',
-          height: 'calc(100vh - 64px - 48px - 180px)',
-          minHeight: 340,
-        }}
+        className="grid flex-1 min-h-0"
+        style={{ gridTemplateColumns: 'minmax(0,1fr) 280px 260px' }}
       >
-        {/* Chart */}
-        <div className="border-r border-border/40 overflow-hidden">
-          <DesktopChart pair={pair} />
+        {/* Left col: chart on top, bottom panel below */}
+        <div className="flex flex-col border-r border-border/40 min-h-0 overflow-hidden">
+          {/* Chart — takes remaining space above bottom panel */}
+          <div className="flex-1 min-h-0 overflow-hidden border-b border-border/40">
+            <DesktopChart pair={pair} />
+          </div>
+          {/* Bottom panel — fixed height */}
+          <div className="shrink-0 overflow-hidden" style={{ height: 210 }}>
+            <DesktopBottomPanel pair={pair} />
+          </div>
         </div>
 
-        {/* Order Book */}
-        <div className="border-r border-border/40 overflow-hidden">
+        {/* Order Book — full height */}
+        <div className="border-r border-border/40 overflow-hidden flex flex-col">
           <DesktopOrderBook pair={pair} />
         </div>
 
-        {/* Order Panel */}
-        <div className="overflow-hidden">
+        {/* Order Panel — full height */}
+        <div className="overflow-hidden flex flex-col">
           <DesktopOrderPanel pair={pair} />
         </div>
-      </div>
-
-      {/* ── Bottom panel ── */}
-      <div className="flex-1 min-h-0 overflow-hidden" style={{ height: 180 }}>
-        <DesktopBottomPanel pair={pair} />
       </div>
     </div>
   );

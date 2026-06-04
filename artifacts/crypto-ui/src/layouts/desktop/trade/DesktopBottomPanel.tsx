@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { CryptoPair } from '@/data/cryptoPairs';
 import { generateRecentTrades } from '@/data/tradeData';
 
-type BottomTab = 'Recent Trades' | 'Open Orders' | 'Order History' | 'Trade History';
+type BottomTab = 'Recent Trades' | 'Open Orders' | 'Order History';
 
 const fmt = (n: number, d = 2) =>
   n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -48,7 +48,7 @@ export function DesktopBottomPanel({ pair }: Props) {
 
       {/* Tab bar */}
       <div className="flex items-center border-b border-border/40 shrink-0 bg-background">
-        {(['Recent Trades', 'Open Orders', 'Order History', 'Trade History'] as BottomTab[]).map(t => (
+        {(['Recent Trades', 'Open Orders', 'Order History'] as BottomTab[]).map(t => (
           <button key={t} onClick={() => setTab(t)}
             className={`px-4 py-2.5 text-[12px] font-semibold relative whitespace-nowrap transition-colors ${
               tab === t ? 'text-foreground' : 'text-muted-foreground hover:text-foreground/80'
