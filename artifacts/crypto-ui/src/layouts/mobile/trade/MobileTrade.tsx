@@ -33,7 +33,7 @@ export function MobileTrade({ pair }: Props) {
   const [panelSide, setPanelSide] = useState<OrderSide>('buy');
 
   const isPositive   = pair.change24h >= 0;
-  const priceColor   = isPositive ? 'text-primary' : 'text-destructive';
+  const priceColor   = isPositive ? 'text-positive' : 'text-destructive';
   const priceD       = pair.price < 1 ? 4 : 2;
   const high24h      = pair.price * 1.032;
   const low24h       = pair.price * 0.968;
@@ -177,7 +177,7 @@ export function MobileTrade({ pair }: Props) {
           <button
             onClick={() => openOrder('buy')}
             data-testid="button-buy"
-            className="flex-1 py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider bg-primary text-background shadow-[0_4px_24px_hsl(var(--primary)/0.4)] hover:brightness-110 active:scale-95 transition-all"
+            className="flex-1 py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider bg-positive text-positive-foreground shadow-[0_4px_24px_hsl(var(--positive)/0.4)] hover:brightness-110 active:scale-95 transition-all"
           >
             Buy
           </button>

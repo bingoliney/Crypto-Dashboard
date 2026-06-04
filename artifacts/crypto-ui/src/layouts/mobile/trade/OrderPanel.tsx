@@ -81,7 +81,7 @@ export function OrderPanel({ pair, open, defaultSide, onClose }: Props) {
                     className={`flex-1 py-2.5 text-sm font-bold uppercase rounded-lg transition-all duration-200 ${
                       side === s
                         ? s === 'buy'
-                          ? 'bg-primary text-background shadow-md'
+                          ? 'bg-positive text-positive-foreground shadow-md'
                           : 'bg-destructive text-white shadow-md'
                         : 'text-muted-foreground'
                     }`}
@@ -177,7 +177,7 @@ export function OrderPanel({ pair, open, defaultSide, onClose }: Props) {
                   placed
                     ? 'bg-muted text-muted-foreground'
                     : side === 'buy'
-                      ? 'bg-primary text-background hover:brightness-110 shadow-[0_0_20px_hsl(var(--primary)/0.35)]'
+                      ? 'bg-positive text-positive-foreground hover:brightness-110 shadow-[0_0_20px_hsl(var(--positive)/0.35)]'
                       : 'bg-destructive text-white hover:brightness-110 shadow-[0_0_20px_hsl(var(--destructive)/0.35)]'
                 } disabled:opacity-50`}
               >

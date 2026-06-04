@@ -37,12 +37,12 @@ export function RecentTrades({ pair }: Props) {
               {fmtTime(t.time)}
             </span>
             <span className={`text-[11px] font-semibold uppercase ${
-              t.side === 'buy' ? 'text-primary' : 'text-destructive'
+              t.side === 'buy' ? 'text-positive' : 'text-destructive'
             }`}>
               {t.side}
             </span>
             <span className={`font-mono text-[12px] text-right font-semibold ${
-              t.side === 'buy' ? 'text-primary' : 'text-destructive'
+              t.side === 'buy' ? 'text-positive' : 'text-destructive'
             }`}>
               {t.price.toLocaleString('en-US', { minimumFractionDigits: priceDecimals, maximumFractionDigits: priceDecimals })}
             </span>

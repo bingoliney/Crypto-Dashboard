@@ -182,7 +182,7 @@ export function MobileMarket() {
             {filtered.map(pair => {
               const isFavorite = favorites.has(pair.id);
               const isPositive = pair.change24h >= 0;
-              const sparkColor = isPositive ? 'hsl(185 96% 60%)' : 'hsl(0 84% 60%)';
+              const sparkColor = isPositive ? 'hsl(142 71% 45%)' : 'hsl(0 72% 51%)';
 
               return (
                 <div
@@ -228,7 +228,7 @@ export function MobileMarket() {
                     data-testid={`text-change-${pair.id}`}
                   >
                     <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-semibold font-mono ${
-                      isPositive ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'
+                      isPositive ? 'bg-positive/10 text-positive' : 'bg-destructive/10 text-destructive'
                     }`}>
                       {isPositive ? <ArrowUp className="w-2.5 h-2.5" /> : <ArrowDown className="w-2.5 h-2.5" />}
                       {Math.abs(pair.change24h).toFixed(2)}%

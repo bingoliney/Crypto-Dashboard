@@ -135,7 +135,7 @@ export function DesktopMarket() {
             {sortedPairs.map((pair) => {
               const isFavorite = favorites.has(pair.id);
               const isPositive = pair.change24h >= 0;
-              const sparklineColor = isPositive ? 'hsl(var(--primary))' : 'hsl(var(--destructive))';
+              const sparklineColor = isPositive ? 'hsl(var(--positive))' : 'hsl(var(--destructive))';
 
               return (
                 <tr
@@ -164,7 +164,7 @@ export function DesktopMarket() {
                     {formatPrice(pair.price)}
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <div className={`inline-flex items-center gap-1 font-mono font-medium px-2 py-1 rounded-md ${isPositive ? 'text-primary bg-primary/10' : 'text-destructive bg-destructive/10'}`}>
+                    <div className={`inline-flex items-center gap-1 font-mono font-medium px-2 py-1 rounded-md ${isPositive ? 'text-positive bg-positive/10' : 'text-destructive bg-destructive/10'}`}>
                       {isPositive ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
                       {Math.abs(pair.change24h).toFixed(2)}%
                     </div>
