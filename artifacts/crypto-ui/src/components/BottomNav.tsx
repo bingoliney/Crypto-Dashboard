@@ -3,9 +3,9 @@ import { BarChart2, ArrowLeftRight, BriefcaseBusiness } from 'lucide-react';
 import { useLocation } from 'wouter';
 
 const tabs = [
-  { id: 'market',    label: 'Markets',   icon: <BarChart2 className="w-5 h-5" />,        path: '/'       },
-  { id: 'trade',     label: 'Trade',     icon: <ArrowLeftRight className="w-5 h-5" />,    path: '/trade'  },
-  { id: 'portfolio', label: 'Portfolio', icon: <BriefcaseBusiness className="w-5 h-5" />, path: '/portfolio' },
+  { id: 'market',    label: 'Markets',   icon: <BarChart2 className="w-5 h-5" />,        path: '/markets'    },
+  { id: 'trade',     label: 'Trade',     icon: <ArrowLeftRight className="w-5 h-5" />,    path: '/trade'      },
+  { id: 'portfolio', label: 'Portfolio', icon: <BriefcaseBusiness className="w-5 h-5" />, path: '/portfolio'  },
 ] as const;
 
 export function BottomNav() {
@@ -14,6 +14,7 @@ export function BottomNav() {
   const activeId = (() => {
     if (location.startsWith('/trade'))     return 'trade';
     if (location.startsWith('/portfolio')) return 'portfolio';
+    if (location.startsWith('/markets'))   return 'market';
     return 'market';
   })();
 
