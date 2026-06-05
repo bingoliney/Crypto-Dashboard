@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/Landing";
 import Market from "@/pages/Market";
 import Trade from "@/pages/Trade";
+import Portfolio from "@/pages/Portfolio";
 
 const queryClient = new QueryClient();
 
@@ -47,10 +48,11 @@ function AnimatedRoutes() {
         style={{ minHeight: '100dvh' }}
       >
         <Switch>
-          <Route path="/"              component={Landing} />
-          <Route path="/markets"       component={Market}  />
-          <Route path="/trade"         component={Trade}   />
-          <Route path="/trade/:pairId" component={Trade}   />
+          <Route path="/"              component={Landing}   />
+          <Route path="/markets"       component={Market}    />
+          <Route path="/trade"         component={Trade}     />
+          <Route path="/trade/:pairId" component={Trade}     />
+          <Route path="/portfolio"     component={Portfolio} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>
