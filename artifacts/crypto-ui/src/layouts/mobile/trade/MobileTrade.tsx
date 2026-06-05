@@ -6,6 +6,7 @@ import { CandlestickChart } from './CandlestickChart';
 import { OrderBook } from './OrderBook';
 import { RecentTrades } from './RecentTrades';
 import { OrderPanel } from './OrderPanel';
+import { PairSelectDrawer } from './PairSelectDrawer';
 
 type MainTab    = 'Chart' | 'Order Book' | 'Trades';
 type BottomTab  = 'Open Orders' | 'History';
@@ -29,8 +30,9 @@ export function MobileTrade({ pair }: Props) {
   const [, setLocation]   = useLocation();
   const [mainTab, setMain]   = useState<MainTab>('Chart');
   const [btmTab, setBtm]     = useState<BottomTab>('Open Orders');
-  const [panelOpen, setPanel]  = useState(false);
-  const [panelSide, setPanelSide] = useState<OrderSide>('buy');
+  const [panelOpen, setPanel]      = useState(false);
+  const [panelSide, setPanelSide]  = useState<OrderSide>('buy');
+  const [pairDrawer, setPairDrawer] = useState(false);
 
   const isPositive   = pair.change24h >= 0;
   const priceColor   = isPositive ? 'text-positive' : 'text-destructive';
@@ -58,7 +60,11 @@ export function MobileTrade({ pair }: Props) {
             <ArrowLeft className="w-4 h-4 text-muted-foreground" />
           </button>
 
-          <button className="flex items-center gap-1" data-testid="button-pair-selector">
+          <button
+            onClick={() => setPairDrawer(true)}
+            data-testid="button-pair-selector"
+            className="flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-muted/50 transition-colors active:scale-95"
+          >
             <span className="font-bold text-base font-mono">{pair.symbol}</span>
             <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
           </button>
@@ -190,6 +196,13 @@ export function MobileTrade({ pair }: Props) {
         open={panelOpen}
         defaultSide={panelSide}
         onClose={() => setPanel(false)}
+      />
+
+      {/* ── Pair Select Drawer ── */}
+      <PairSelectDrawer
+        open={pairDrawer}
+        currentPairId={pair.id}
+        onClose={() => setPairDrawer(false)}
       />
     </div>
   );
